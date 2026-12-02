@@ -4,6 +4,8 @@ Builds one book-style PDF of Berkshire Hathaway's letters to shareholders, 1965 
 
 **[Download the latest build: Berkshire_Letters_1965-2025.pdf](Berkshire_Letters_1965-2025.pdf)**
 
+**[Buffett in His Own Words, 1971–2024](Buffett_In_His_Own_Words_1971-2024.pdf)**: a companion volume of 685 passages from the letters where Buffett tells a story or speaks personally. It covers the people he admired, how deals came together, the mistakes he owned up to, his parables and humor, and his thinking on character, luck, family, giving and America. Every passage is quoted exactly, arranged by year, and indexed by theme.
+
 ## What it makes
 
 - a simple title page that names the sources used
