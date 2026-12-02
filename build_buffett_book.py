@@ -363,6 +363,51 @@ def toc_pages(entries, first_page_no):
     return buf.getvalue(), rects
 
 
+NAV_SIZE, NAV_BASE, NAV_MARGIN = 7, 6, 36  # font size, baseline and side margin, in points
+_nav_cache = {}
+
+
+def visible_box(page):
+    """(x0, y0, x1, y1) of the part of a page a reader shows: mediabox within cropbox."""
+    mb, cb = page.mediabox, page.cropbox
+    return (max(float(mb.left), float(cb.left)), max(float(mb.bottom), float(cb.bottom)),
+            min(float(mb.right), float(cb.right)), min(float(mb.top), float(cb.top)))
+
+
+def nav_footer(page, next_year):
+    """Stamp a footer line on page: "« Contents" on the left, "Next letter: <year> »"
+    on the right. Returns the two link rects (contents, next or None)."""
+    if page.get("/Rotate", 0):
+        page.transfer_rotation_to_content()
+    x0, y0, x1, y1 = visible_box(page)
+    left = "« Contents"
+    right = f"Next letter: {next_year} »" if next_year else "End of the letters"
+    key = (round(x0), round(y0), round(x1), round(y1), right)
+    if key not in _nav_cache:
+        buf = io.BytesIO()
+        c = canvas.Canvas(buf, pagesize=(x1, y1))
+        c.setFont("Helvetica", NAV_SIZE)
+        c.setFillGray(0.35)
+        c.drawString(x0 + NAV_MARGIN, y0 + NAV_BASE, left)
+        c.drawRightString(x1 - NAV_MARGIN, y0 + NAV_BASE, right)
+        c.save()
+        _nav_cache[key] = PdfReader(io.BytesIO(buf.getvalue())).pages[0]
+    page.merge_page(_nav_cache[key])
+
+    def rect(x_start, text):
+        w = c_width(text)
+        return (x_start - 3, y0 + NAV_BASE - 3, x_start + w + 3, y0 + NAV_BASE + NAV_SIZE + 2)
+
+    contents_rect = rect(x0 + NAV_MARGIN, left)
+    next_rect = rect(x1 - NAV_MARGIN - c_width(right), right) if next_year else None
+    return contents_rect, next_rect
+
+
+def c_width(text):
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+    return stringWidth(text, "Helvetica", NAV_SIZE)
+
+
 def open_pdf(data):
     """Read PDF bytes, unlocking owner-password-only files; raise if unusable."""
     r = PdfReader(io.BytesIO(data))
@@ -612,11 +657,19 @@ def main():
     for part in (title_page(years[0], years[-1], title_notes), toc_bytes):
         for p in PdfReader(io.BytesIO(part)).pages:
             w.add_page(p)
-    for y in years:
-        for p in PdfReader(io.BytesIO(divider_page(y, bodies[y][3]))).pages:
-            w.add_page(p)
-        for p in bodies[y][0].pages:
-            w.add_page(p)
+    # Every divider and letter page gets a footer linking to the contents and
+    # to the next letter's divider page.
+    nav_links = []  # (page index, rect, target page index)
+    for i, y in enumerate(years):
+        nxt = years[i + 1] if i + 1 < len(years) else None
+        pages = list(PdfReader(io.BytesIO(divider_page(y, bodies[y][3]))).pages) + list(bodies[y][0].pages)
+        for p in pages:
+            wp = w.add_page(p)
+            contents_rect, next_rect = nav_footer(wp, nxt)
+            wp.compress_content_streams()  # merging leaves the page's drawing uncompressed
+            nav_links.append((len(w.pages) - 1, contents_rect, 1))
+            if next_rect:
+                nav_links.append((len(w.pages) - 1, next_rect, starts[nxt] - 1))
 
     w.add_outline_item(title="Title page", page_number=0)
     w.add_outline_item(title="Contents", page_number=1)
@@ -625,6 +678,9 @@ def main():
     for toc_page_index, rect, target_page_no in rects:
         w.add_annotation(page_number=toc_page_index,
                          annotation=Link(rect=rect, target_page_index=target_page_no - 1, fit=Fit.fit()))
+    for page_index, rect, target in nav_links:
+        w.add_annotation(page_number=page_index,
+                         annotation=Link(rect=rect, target_page_index=target, fit=Fit.fit()))
     w.add_metadata({"/Title": f"Berkshire Hathaway Letters to Shareholders {years[0]}-{years[-1]}",
                     "/Author": "Berkshire Hathaway Inc."})
     w.page_mode = "/UseOutlines"

@@ -10,6 +10,7 @@ Builds one book-style PDF of Berkshire Hathaway's letters to shareholders, 1965 
 - a clickable table of contents with one entry per year
 - each year's letter starting on a new page behind a divider page, in order
 - PDF bookmarks for every year
+- a footer on every letter page with links to jump back to the contents (« Contents) or ahead to the next year's letter (Next letter: 1978 »)
 
 ## Where the letters come from
 
