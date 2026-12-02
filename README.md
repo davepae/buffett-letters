@@ -6,6 +6,12 @@ Builds one book-style PDF of Berkshire Hathaway's letters to shareholders, 1965 
 
 **[Buffett in His Own Words, 1971–2024](Buffett_In_His_Own_Words_1971-2024.pdf)**: a companion volume of 685 passages from the letters where Buffett tells a story or speaks personally. It covers the people he admired, how deals came together, the mistakes he owned up to, his parables and humor, and his thinking on character, luck, family, giving and America. Every passage is quoted exactly, arranged by year, and indexed by theme.
 
+## Disclaimer
+
+This is a personal project. I made it to test whether Claude Duet can make Warren Buffett's insights easier to read, for example as an HTML page. It is not meant to republish or redistribute the letters. Berkshire Hathaway posts them for free at [berkshirehathaway.com/letters](https://www.berkshirehathaway.com/letters/letters.html), so please read them there.
+
+The letters are © Berkshire Hathaway Inc. This project is not affiliated with or endorsed by Berkshire Hathaway or Warren Buffett. If you hold rights to any of this material and want it removed, please open an issue.
+
 ## What it makes
 
 - a simple title page that names the sources used
@@ -42,5 +48,3 @@ Options:
 | `--out PATH` | output PDF path |
 | `--old DIR` | folder of PDFs holding earlier letters (default: `old_letters`) |
 | `--no-archive` | don't fill missing early years from the Internet Archive |
-
-The letters are © Berkshire Hathaway Inc.
