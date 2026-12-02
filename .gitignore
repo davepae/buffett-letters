@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+brk_letters_cache/
+Berkshire_Letters_*.pdf
