@@ -16,7 +16,7 @@ Builds one book-style PDF of Berkshire Hathaway's letters to shareholders, 1965 
 If more than one source has a year, the first one in this list is used.
 
 1. **Berkshire's site** (<https://www.berkshirehathaway.com/letters/>), 1977 on. Letters Berkshire posts as PDFs (from 1998 on, where offered) keep their original pages. Letters posted only as web pages are set in a typewriter font, so their tables keep the same columns they have on the site.
-2. **PDFs in `old_letters/`**, such as a compilation of the 1969–1976 letters. Each file is split into one letter per year using its bookmarks (titles like "1972 Letter"). A file without bookmarks is split at each page that starts "To the Stockholders of Berkshire…". This folder isn't in the repo; add your own files.
+2. **PDFs in `old_letters/`**, such as a compilation of the 1969–1976 letters. Each file is split into one letter per year using its bookmarks (titles like "1972 Letter"). A file without bookmarks is split at each page that starts "To the Stockholders of Berkshire…". The repo includes `Buffett-Letters-1969-76.pdf`; add your own files alongside it.
 3. **The Internet Archive**, for any year from 1965 that is still missing. The script downloads the scanned annual report from the [`berkshirehathawayannualreports`](https://archive.org/details/berkshirehathawayannualreports) item and keeps only the letter: from "To the Stockholders of" through the signature. In the current build this fills 1965–1968 and 1970.
 
 The 1965–1969 letters are signed by Kenneth V. Chace, Berkshire's president at the time, and some are co-signed by Malcolm G. Chace, Jr., its chairman. Buffett signs from 1970 on.

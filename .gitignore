@@ -3,4 +3,3 @@ __pycache__/
 *.pyc
 .DS_Store
 brk_letters_cache/
-old_letters/
