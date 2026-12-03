@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .DS_Store
 brk_letters_cache/
+*.pdf
+old_letters/
